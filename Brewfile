@@ -159,6 +159,8 @@ brew "kubeconform"
 brew "kustomize"
 # Postgres C API library
 brew "libpq", link: true
+# Sudoless performance monitoring for Apple Silicon processors
+brew "macmon"
 # Utility for directing compilation
 brew "make"
 # CLI for Node.js style checker and lint tool for Markdown files
