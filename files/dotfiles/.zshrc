@@ -50,6 +50,9 @@ export DIRENV_LOG_FORMAT=
 _evalcache direnv hook zsh
 # eval "$(direnv hook zsh)"
 
+# Git: Avoid abandoned optional lock files.
+export GIT_OPTIONAL_LOCKS=0
+
 # Go
 export GOPATH="$HOME"/go
 # Add Go binaries to path.
