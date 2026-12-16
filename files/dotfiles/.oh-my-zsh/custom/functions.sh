@@ -31,16 +31,17 @@ function daily() {
   upgrade
 }
 
-# Inspect Docker image without pulling.
+# Inspect image manifest without pulling (needs full reference, e.g. docker.io/library/alpine:3).
 function dii() {
   local name="$1"
-  docker buildx imagetools inspect --format "{{json .}}" "$name"
+  oras manifest fetch --pretty "$name"
 }
 
-# Get ID of running Docker container by name filter
+# Get ID of latest running container by name filter
 function drid() {
   local name="$1"
-  docker ps --latest --filter name="$name" --format "{{.ID}}"
+  container ls --format json |
+    jq -r --arg n "$name" '[.[] | select(.configuration.id | contains($n))] | sort_by(.status.startedDate) | last | .configuration.id // empty'
 }
 
 function dirdiff() {
@@ -56,18 +57,18 @@ function dfku() {
   make diff.kustomize diff_source="$filepath" | diff-so-fancy
 }
 
-# Docker Pull-Forward (pull locally and push to another registry)
+# Pull-Forward: copy image to another registry (needs full references)
 function dpf() {
   local source_tag="$1"
   local target_tag="$2"
-  docker pull "$source_tag"
-  docker tag "$source_tag" "$target_tag"
-  docker push "$target_tag"
+  oras cp "$source_tag" "$target_tag"
 }
 
 function dki() {
-  # docker kill container by image name
-  docker kill "$(docker ps -qf "ancestor=$1")"
+  # kill containers by image name
+  container ls --format json |
+    jq -r --arg i "$1" '.[] | select(.configuration.image.reference | contains($i)) | .configuration.id' |
+    xargs container kill
 }
 
 function dust() {
@@ -91,13 +92,7 @@ function dockerconfigjson() {
 }
 
 function doru() {
-  docker run --rm -it --volume="$PWD":/workspace --workdir=/workspace "$@"
-}
-
-function ecr-login() {
-  aws ecr get-login-password |
-    docker login --username AWS --password-stdin \
-      "$(aws sts get-caller-identity | jq -r '.Account')".dkr.ecr.eu-central-1.amazonaws.com
+  container run --rm -it --volume="$PWD":/workspace --workdir=/workspace "$@"
 }
 
 function free-port() {
@@ -208,7 +203,7 @@ EOF
 function pack_build() {
   local builder="${1}"
   shift
-  docker run --volume="$PWD":/workspace --workdir=/workspace "$builder" /cnb/lifecycle/creator "$@"
+  container run --volume="$PWD":/workspace --workdir=/workspace "$builder" /cnb/lifecycle/creator "$@"
 }
 
 # Replace pattern with replacement in multiple files recursively.
