@@ -5,6 +5,7 @@ tap "nklmilojevic/sofka"
 tap "oven-sh/bun", trusted: true
 tap "robusta-dev/krr"
 tap "rtk-ai/tap"
+tap "saiyam1814/tap"
 tap "sdkman/tap"
 tap "stefanprodan/tap", trusted: true
 # Simple, modern, secure file encryption
@@ -141,10 +142,6 @@ brew "isort"
 brew "jq"
 # Modern load testing tool, using Go and JavaScript
 brew "k6"
-# Kubernetes CLI To Manage Your Clusters In Style!
-brew "k9s"
-# Run local Kubernetes cluster in Docker
-brew "kind"
 # CLI tool to discover unused Kubernetes resources
 brew "kor"
 # Kubernetes command-line interface
@@ -173,8 +170,6 @@ brew "maven"
 brew "mdbook"
 # Syntax-aware git merge driver
 brew "mergiraf"
-# Run a Kubernetes cluster locally
-brew "minikube"
 # 'traceroute' and 'ping' in a single tool
 brew "mtr"
 # Experimental optional static type checker for Python
@@ -207,8 +202,6 @@ brew "s5cmd"
 brew "shellcheck"
 # Autoformat shell script source code
 brew "shfmt"
-# Daemon to provide vmnet.framework support for rootless QEMU
-brew "socket_vmnet"
 # Editor of encrypted files
 brew "sops"
 # Soak up standard input and write to a file
@@ -305,6 +298,8 @@ cask "incident-io"
 cask "intune-company-portal"
 # Note taking and to-do application with synchronisation capabilities
 cask "joplin"
+# Kubernetes in Apple Containers - every node is its own lightweight VM
+cask "saiyam1814/tap/kiac", trusted: true
 # Free cross-platform office suite, fresh version
 cask "libreoffice"
 # Full TeX Live distribution without GUI applications
@@ -329,10 +324,6 @@ cask "skim"
 cask "syntax-highlight"
 # Customizable email client
 cask "thunderbird"
-# Development environment
-cask "vagrant"
-# Virtualiser for arm64 hardware
-cask "virtualbox"
 # Rust-based terminal
 cask "warp"
 # Video communication and virtual meeting platform
