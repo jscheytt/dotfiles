@@ -7,9 +7,9 @@ alias date-alphanum='date -u +"%Y%m%dT%H%M%SZ"'
 alias extstat="find . -type f -name '*.*' -not -iwholename '*.svn*' -not -iwholename '*.git*' | sed 's/.*\.//' | sort | uniq -c | sort -r"
 alias fp="fzf --preview 'bat --style=numbers --color=always --line-range :500 {}'"
 alias functions='${=EDITOR} $ZSH_CUSTOM/functions.sh'
-alias httpyac="docker run -it -v ${PWD}:/data ghcr.io/anweber/httpyac:latest"
+alias httpyac='container run --rm -it -v ${PWD}:/data ghcr.io/anweber/httpyac:latest'
 alias ll='eza --icons -la'
-alias mkdocs='docker run --rm -it -v ${PWD}:/docs -p 8000:8000 squidfunk/mkdocs-material'
+alias mkdocs='container run --rm -it -v ${PWD}:/docs -p 8000:8000 squidfunk/mkdocs-material'
 alias myip='curl -s https://api.ipify.org | xargs'
 alias nd='nvim -d'
 alias nv='nvim'
