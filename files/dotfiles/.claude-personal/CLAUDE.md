@@ -24,4 +24,10 @@ Applies whenever you create or update a repository's project instructions, wheth
 * Skill corrections: when a correction to skill output reveals a structural gap in the skill's template, also patch the SKILL.md in the same turn.
   Don't turn one-off editorial choices into rules.
 
+## Subagents
+
+* Delegate CI log triage, dependency changelog research and broad code searches to subagents.
+* Subagents return at most 15 lines: finding, file:line, recommendation.
+* Keep a change to one feature within a single agent.
+
 @~/.claude-personal/RTK.md
