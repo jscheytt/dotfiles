@@ -18,23 +18,14 @@ Tasks are the primary entry point. Run `task` (or `task help`) to list everythin
 - `task clean` — remove the generated vault/become password files and reset the Python environment.
 - `task clean run` — provision from a clean slate.
 
-Linting (also run by CI via MegaLinter and by the pre-commit hook on staged YAML):
-
-- `task lint:all` — run all linters.
-- `task lint:ansible` — `ansible-lint` only.
-- `task lint:yaml` — `yamllint` using `files/dotfiles/.config/yamllint/config`.
-
 Running Ansible directly (task `run` wraps this):
 The playbook is invoked with `uv run ansible-playbook`, so always prefix Ansible commands with `uv run`.
 Target a single concern with `--tags` (see `main.yml` for the available tags), e.g. `task run -- --tags neovim`.
 
 ## Architecture
 
-- `main.yml` is the single playbook targeting `localhost` (see `inventory`, which uses `ansible_connection=local`). It applies the `geerlingguy.mac.homebrew` role, then imports one task file per concern from `tasks/`, each gated behind its own tag.
 - `tasks/dotfiles.yml` is the core mechanism: it recursively finds every file under `files/dotfiles/`, recreates the directory tree under `$HOME`, and **symlinks** each file into place. So editing a dotfile means editing the tracked file in `files/dotfiles/` (the `$HOME` copy is just a symlink back into this repo).
 - `files/dotfiles/` mirrors the layout of `$HOME` (e.g. `.zshrc`, `.gitconfig`, `.config/nvim/`, `.ssh/`). Add a new dotfile by placing it here at its `$HOME`-relative path.
-- Dependency sources: `Brewfile` (Homebrew, consumed by the homebrew role via `homebrew_brewfile_dir`), `pyproject.toml` + `uv.lock` (Python, via uv), and `requirements.yml` (Ansible collections and roles installed into `.ansible/`).
-- `scripts/*.taskfile.yml` are Taskfile includes (`backup`, `git-hooks`, `lint`, `setup`) merged into the root `Taskfile.yml`.
 
 ## Secrets
 
@@ -48,7 +39,4 @@ Never commit these files or decrypted secret contents.
 
 ## Conventions
 
-- Shell indentation is 2 spaces (`.editorconfig`, and `shfmt -i 2` in MegaLinter); YAML uses 2 spaces by convention. Files end with a newline (LF) (`.editorconfig`).
-- `ansible-lint` is configured via `.ansible-lint` (the `git-latest` rule is skipped, so pinning git repos to `HEAD`/branches in tasks is allowed).
-- Dependencies are pinned and kept current by Renovate (`renovate.json`); most non-feature commits are lock-file maintenance.
-- CI runs `ansible-lint` and a playbook syntax check with the pinned Python (`.github/workflows/ansible.yml`), plus MegaLinter (`.github/workflows/lint.yml`), configured by `.mega-linter.yml`. The MegaLinter flavor has no Lua linters, so NeoVim's Lua config is only formatted with `stylua`.
+- The MegaLinter flavor has no Lua linters, so NeoVim's Lua config is only formatted with `stylua`.
