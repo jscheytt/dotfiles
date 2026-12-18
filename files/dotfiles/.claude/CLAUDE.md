@@ -17,5 +17,6 @@
   The second drops the provider.
 * Lockfiles: commit `.terraform.lock.hcl` together with every provider change, since CI plan jobs run with a read-only lockfile.
 * IaC docs: after an IaC change, update the repo's README or docs and the linked Confluence page in the same task.
+* AI marker: start every comment, reply and ticket text you post in my name (GitLab, Jira, Confluence etc.) with the line `🤖 Generiert mit KI`, then a blank line.
 
 @~/.claude/CLAUDE.private.md
