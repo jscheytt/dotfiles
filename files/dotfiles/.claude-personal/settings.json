@@ -2,42 +2,6 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "enabledPlugins": {
-    "caveman@caveman": true,
-    "ponytail@ponytail": true,
-    "cc-plugin-you-should-know@builtin": true
-  },
-  "extraKnownMarketplaces": {
-    "claude-code-warp": {
-      "source": {
-        "source": "github",
-        "repo": "warpdotdev/claude-code-warp"
-      }
-    },
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    },
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    }
-  },
-  "claudeMdExcludes": [
-    "/Users/*/.claude/CLAUDE.md"
-  ],
-  "statusLine": {
-    "type": "command",
-    "command": "bash ~/.claude/statusline.sh"
-  },
-  "effortLevel": "xhigh",
-  "advisorModel": "opus",
-  "theme": "auto",
-  "skipAutoPermissionPrompt": true,
   "hooks": {
     "PreToolUse": [
       {
@@ -73,5 +37,42 @@
         ]
       }
     ]
-  }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "caveman@caveman": true,
+    "ponytail@ponytail": true,
+    "cc-plugin-you-should-know@builtin": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-code-warp": {
+      "source": {
+        "source": "github",
+        "repo": "warpdotdev/claude-code-warp"
+      }
+    },
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "language": "German",
+  "effortLevel": "xhigh",
+  "advisorModel": "opus",
+  "claudeMdExcludes": [
+    "/Users/*/.claude/CLAUDE.md"
+  ],
+  "theme": "auto",
+  "skipAutoPermissionPrompt": true
 }
