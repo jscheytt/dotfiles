@@ -48,6 +48,29 @@
             "command": "rtk hook claude"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/block-push-to-merged-mr.py",
+            "timeout": 20,
+            "statusMessage": "Checking MR state"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/lint-edited-file.py",
+            "timeout": 60
+          }
+        ]
       }
     ]
   }

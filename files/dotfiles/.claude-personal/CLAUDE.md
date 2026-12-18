@@ -23,6 +23,11 @@ Applies whenever you create or update a repository's project instructions, wheth
 * Empirical checks: verify infra assumptions by running things (`tofu plan`, provider schemas, a throwaway repro in a scratch dir) instead of only reasoning about them.
 * Skill corrections: when a correction to skill output reveals a structural gap in the skill's template, also patch the SKILL.md in the same turn.
   Don't turn one-off editorial choices into rules.
+* Worktrees: make repo changes in a dedicated git worktree (`git worktree add ../<repo>-<branch> -b <branch>`), not in the main checkout.
+  Parallel sessions share the main checkout and pick up each other's half-finished changes.
+  A fresh worktree lacks gitignored files, so symlink local config such as `.env` from the main checkout and rerun the repo's init steps (for example `task init`) before using it.
+  Remove the worktree when you are done with it.
+* Version pins: use the latest version or a compatible range for tools, and pin exactly only when asked.
 
 ## Subagents
 
