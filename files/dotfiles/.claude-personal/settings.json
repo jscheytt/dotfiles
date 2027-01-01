@@ -67,16 +67,15 @@
     }
   },
   "language": "German",
-  "effortLevel": "xhigh",
-  "advisorModel": "opus",
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-6": {
+      "effortLevel": "medium"
+    }
+  },
   "claudeMdExcludes": [
     "/Users/*/.claude/CLAUDE.md"
   ],
   "theme": "auto",
-  "skipAutoPermissionPrompt": true,
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
-  }
+  "skipAutoPermissionPrompt": true
 }
