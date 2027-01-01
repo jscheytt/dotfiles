@@ -694,14 +694,14 @@ wheels = [
 
 [[package]]
 name = "wcmatch"
-version = "13.0.2"
+version = "13.0.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bracex" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/73/4d/175fe4afa45e3dbdfdb7fb261f46b8061233e11f0251c09a3d08f14a0cf2/wcmatch-13.0.2.tar.gz", hash = "sha256:d11f6f1990fdd1e789228af4149ad7967ba9cd8a1c94a2aba9fa7d68afdb12c2", size = 202211, upload-time = "2026-12-19T21:28:30.018Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9e/d2/0a16d547542c9f161f7398b7d652a42437a974bb686618fd3b25f9832068/wcmatch-13.0.3.tar.gz", hash = "sha256:3c74d213cd115c500616702255a44c08aeec1587f41da4500dc7e299481d283c", size = 205746, upload-time = "2027-01-01T19:09:28.346Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/7c/f87a69260483dc5a871cc95fbd2f07feb0e65ece3901d2daf2c9a88e882c/wcmatch-13.0.2-py3-none-any.whl", hash = "sha256:e1ec0c2dd63ac766fdc8cedcc20786cb76593bdb7f6051665e756a07ef6d5cf9", size = 59556, upload-time = "2026-12-19T21:28:28.625Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/60/dd36f3d0893f6234047d7efe6f6dc755fdfe55e99b95e68772792b0e845d/wcmatch-13.0.3-py3-none-any.whl", hash = "sha256:64a0bbaaf850eb6ee1da5f9b5b329b93a361a8f024b85659a16444d8a6c58a73", size = 59905, upload-time = "2027-01-01T19:09:27.208Z" },
 ]
 
 [[package]]
